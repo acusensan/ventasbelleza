@@ -1,4 +1,4 @@
-# Ventas Belleza 6.5.0
+# Ventas Belleza 6.5.4
 
 Aplicación personal, local y sin conexión para registrar ventas de productos de belleza, abonos, saldos, clientes, notas, fechas y fotos.
 
