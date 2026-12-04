@@ -1,8 +1,10 @@
-const CACHE_NAME = 'ventas-belleza-shell-v660';
+const CACHE_NAME = 'ventas-belleza-shell-v662';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './holiday-celebrations.js',
+  './pwa-update-ui.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
@@ -11,7 +13,10 @@ const APP_SHELL = [
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
-  self.skipWaiting();
+});
+
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', event => {
