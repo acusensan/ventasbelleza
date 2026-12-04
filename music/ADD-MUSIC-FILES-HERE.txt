@@ -1,0 +1,6 @@
+Add your licensed MP3 files here using these exact names:
+- feliz-cumpleanos.mp3
+- feliz-ano-nuevo.mp3
+- san-valentin.mp3
+
+Music is intentionally not bundled. The app remains installable and the animations work without these files.
