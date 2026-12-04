@@ -14,10 +14,10 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<title>Ventas Belleza 6.6.0</title>
+<title>Ventas Belleza 6.6.2</title>
 <!--
 Aplicación: Ventas Belleza
-Versión: 6.6.0
+Versión: 6.6.2
 Versión del esquema de datos: 2
 Fecha de publicación: 2026-11-13
 Uso sin conexión: Sí; archivo HTML autónomo y sin dependencias externas.
@@ -111,7 +111,7 @@ Descripción: Control personal y local de ventas de productos de belleza.
 </head>
 <body>
 <main class="app" id="main">
-  <header class="topline"><h1>Ventas Belleza</h1><span class="version">v6.6.0 · PWA</span></header>
+  <header class="topline"><h1>Ventas Belleza</h1><span class="version">v6.6.2 · PWA</span></header>
   <div id="criticalMessage" class="notice error hidden" role="alert"></div>
   <section id="summaryView" class="view" aria-labelledby="summaryTitle">
     <h2 id="summaryTitle" class="sr-only">Resumen general</h2>
@@ -171,7 +171,7 @@ Descripción: Control personal y local de ventas de productos de belleza.
 /* =========================================================
    APPLICATION METADATA AND CONFIGURATION
    ========================================================= */
-const APP={name:'Ventas Belleza',version:'6.6.0',schemaVersion:2,backupFormatVersion:2,releaseDate:'2026-11-13',dbName:'ventasBelleza_v660_pwa',dbVersion:1,legacyKeys:['vb_glass_v4','vbv3']};
+const APP={name:'Ventas Belleza',version:'6.6.2',schemaVersion:2,backupFormatVersion:2,releaseDate:'2026-12-04',dbName:'ventasBelleza_v660_pwa',dbVersion:1,legacyKeys:['vb_glass_v4','vbv3']};
 const CONFIG={maxPhotos:12,maxImageBytes:20*1024*1024,maxDimension:1280,jpegQuality:.72,targetPhotoBytes:900*1024,searchDelay:250};
 const STORES={sales:'sales',photos:'photos',meta:'meta',safety:'safety'};
 const $=id=>document.getElementById(id);
@@ -304,21 +304,12 @@ el.dialog.addEventListener('cancel',()=>{el.dialog.returnValue='cancel';});windo
 async function init(){el.saleDate.value=localToday();updateSummary();renderDashboard();$('storageStatus').textContent='Preparando almacenamiento local…';try{state.db=await openDatabase();await migrateLegacyIfNeeded();state.sales=(await getAll(STORES.sales)).sort((a,b)=>b.saleDate.localeCompare(a.saleDate)||b.createdAt.localeCompare(a.createdAt));renderDashboard();const last=await getMeta('lastBackup');if(last?.value)$('lastBackup').textContent=new Date(last.value).toLocaleString('es-MX');$('storageStatus').textContent='La información se guarda en este dispositivo.';}catch(err){showCritical(`No se pudo abrir el almacenamiento local: ${err?.message||'error desconocido'}.`);el.save.disabled=true;$('storageStatus').textContent='El almacenamiento local no está disponible.';console.error(err);}}
 init();
 
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).then(registration=>{
-      registration.update().catch(()=>{});
-      registration.addEventListener('updatefound',()=>{
-        const worker=registration.installing;
-        if(!worker)return;
-        worker.addEventListener('statechange',()=>{
-          if(worker.state==='installed'&&navigator.serviceWorker.controller)notify('Hay una actualización disponible. Cierra y vuelve a abrir la aplicación.');
-        });
-      });
-    }).catch(error=>console.warn('No se pudo registrar el modo sin conexión:',error));
-  });
-}
+
 })();
 </script>
+
+
+<script src="./holiday-celebrations.js"></script>
+<script src="./pwa-update-ui.js"></script>
 </body>
 </html>
