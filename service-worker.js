@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ventas-belleza-shell-v662';
+const CACHE_NAME = 'ventas-belleza-shell-v672';
 const APP_SHELL = [
   './',
   './index.html',
