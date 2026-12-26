@@ -2,8 +2,8 @@
 'use strict';
 const TEST_DATE=null; // Use '2027-02-14', '2026-12-30', or '2027-01-01' only while testing.
 const EVENTS=[
-{id:'birthday',start:{month:12,day:25},end:{month:12,day:31},button:'🎂 Feliz cumpleaños',title:'Feliz cumpleaños',message:'Feliz cumpleaños mi vida',emoji:'🎂',effect:'confetti',music:'./music/feliz-cumpleanos.mp3'},
-{id:'new-year',start:{month:1,day:1},end:{month:1,day:1},button:'🎆 Feliz Año Nuevo',title:'Feliz Año Nuevo',message:'Feliz Año Nuevo',emoji:'🎆',effect:'fireworks',music:'./music/feliz-ano-nuevo.mp3'},
+{id:'birthday',start:{month:12,day:30},end:{month:12,day:31},button:'🎂 Feliz cumpleaños',title:'Feliz cumpleaños',message:'Feliz cumpleaños mi vida',emoji:'🎂',effect:'confetti',music:'./music/feliz-cumpleanos.mp3'},
+{id:'new-year',start:{month:12,day:25},end:{month:1,day:1},button:'🎆 Feliz Año Nuevo',title:'Feliz Año Nuevo',message:'Feliz Año Nuevo',emoji:'🎆',effect:'fireworks',music:'./music/feliz-ano-nuevo.mp3'},
 {id:'valentines',start:{month:2,day:14},end:{month:2,day:14},button:'💝 San Valentín',title:'Feliz Día de San Valentín',message:'Te amo con todo mi corazón',emoji:'💝',effect:'hearts',music:'./music/san-valentin.mp3'}
 ];
 const value=(m,d)=>m*100+d;
