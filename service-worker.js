@@ -2,7 +2,7 @@
 /* Ventas Belleza PWA service worker
    Increment CACHE_NAME whenever you publish a new application release. */
 
-const CACHE_NAME = 'ventas-belleza-shell-v673';
+const CACHE_NAME = 'ventas-belleza-shell-v674';
 const CACHE_PREFIX = 'ventas-belleza-shell-';
 
 const APP_SHELL = [
