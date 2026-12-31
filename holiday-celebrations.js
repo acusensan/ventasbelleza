@@ -6,7 +6,7 @@ const TEST_DATE=null;
 // Testing examples: '2027-02-14', '2026-12-30', '2027-01-01', '2026-12-25'
 
 const EVENTS=[
-{id:'birthday',start:{month:12,day:31},end:{month:12,day:31},button:'🎂 Feliz cumpleaños',title:'Feliz cumpleaños',message:'Feliz cumpleaños mi vida',emoji:'🎂',effect:'confetti',music:'./music/feliz-cumpleanos.mp3'},
+{id:'birthday',start:{month:12,day:30},end:{month:12,day:31},button:'🎂 Feliz cumpleaños',title:'Feliz cumpleaños',message:'Feliz cumpleaños mi vida',emoji:'🎂',effect:'confetti',music:'./music/feliz-cumpleanos.mp3'},
 
 {id:'new-year',start:{month:1,day:1},end:{month:1,day:2},button:'🎆 Feliz Año Nuevo',title:'Feliz Año Nuevo',message:'Feliz Año Nuevo',emoji:'🎆',effect:'fireworks',music:'./music/feliz-ano-nuevo.mp3'},
 
